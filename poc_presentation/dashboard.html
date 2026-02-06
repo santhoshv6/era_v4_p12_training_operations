@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>P12 Training Operations Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #1a1a1a; color: #fff; }
+        h1 { text-align: center; color: #4CAF50; }
+        .container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .panel { background: #2a2a2a; padding: 20px; border-radius: 8px; border: 1px solid #444; }
+        .panel h2 { margin-top: 0; color: #4CAF50; }
+        .metric { font-size: 48px; font-weight: bold; color: #4CAF50; text-align: center; }
+        .label { text-align: center; color: #888; margin-top: 10px; }
+        iframe { width: 100%; height: 300px; border: none; background: white; }
+    </style>
+</head>
+<body>
+    <h1>🚀 P12 Training Operations - POC Dashboard</h1>
+    
+    <div class="container">
+        <div class="panel">
+            <h2>Training Loss</h2>
+            <iframe src="http://localhost:9090/graph?g0.expr=training_loss&g0.tab=0&g0.range_input=5m"></iframe>
+        </div>
+        
+        <div class="panel">
+            <h2>Throughput</h2>
+            <iframe src="http://localhost:9090/graph?g0.expr=tokens_per_second&g0.tab=0&g0.range_input=5m"></iframe>
+        </div>
+        
+        <div class="panel">
+            <h2>Training Progress</h2>
+            <iframe src="http://localhost:9090/graph?g0.expr=global_step&g0.tab=0&g0.range_input=5m"></iframe>
+        </div>
+        
+        <div class="panel">
+            <h2>Checkpoints Saved</h2>
+            <iframe src="http://localhost:9090/graph?g0.expr=checkpoint_saves_total&g0.tab=0&g0.range_input=5m"></iframe>
+        </div>
+        
+        <div class="panel">
+            <h2>CPU Usage</h2>
+            <iframe src="http://localhost:9090/graph?g0.expr=cpu_usage_percent&g0.tab=0&g0.range_input=5m"></iframe>
+        </div>
+        
+        <div class="panel">
+            <h2>Memory Usage</h2>
+            <iframe src="http://localhost:9090/graph?g0.expr=memory_usage_percent&g0.tab=0&g0.range_input=5m"></iframe>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 40px; color: #666;">
+        <p>P12 POC - Training Operations & Observability</p>
+        <p>Data Source: Prometheus (localhost:9090)</p>
+    </div>
+</body>
+</html>
