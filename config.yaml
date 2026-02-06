@@ -1,0 +1,21 @@
+aws:
+  region: "us-east-1"
+  s3_bucket: "p12-poc-checkpoints-829007908354"
+  checkpoint_prefix: "poc/"
+
+training:
+  run_name: "poc-run-20260205"
+  checkpoint_interval: 50
+  metrics_port: 8000
+
+monitoring:
+  prometheus_port: 9090
+  scrape_interval: 5
+
+alerting:
+  slack_webhook: "DISABLED_FOR_POC"
+  email_recipients: []
+
+spot_instance:
+  warning_minutes: 2
+  checkpoint_timeout: 30

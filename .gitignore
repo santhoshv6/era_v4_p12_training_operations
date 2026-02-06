@@ -1,0 +1,30 @@
+﻿# Virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Prometheus (large files - download separately)
+prometheus/*.exe
+prometheus/*.dll
+prometheus/data/
+prometheus/console*
+prometheus/LICENSE
+prometheus/NOTICE
+
+# Checkpoints (stored in S3)
+checkpoints_local/
+*.pt
+*.pth
+
+# Logs
+logs/
+*.log
+*.pid
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
